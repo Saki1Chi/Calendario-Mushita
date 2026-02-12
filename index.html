@@ -3,63 +3,467 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verificación de Conexión Segura</title>
+    <title>Mi Diario Personal 💙</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; }
-        h1 { color: #333; }
-        #info { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 800px; margin: 20px auto; }
-        p { margin: 12px 0; }
-        strong { color: #0066cc; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .entries-container {
+            margin-top: 20px;
+        }
+
+        .entry {
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .entry:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .entry.completed {
+            opacity: 0.7;
+            border-left-color: #10b981;
+        }
+
+        .entry-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .entry-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1f2937;
+            flex: 1;
+        }
+
+        .entry.completed .entry-title {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+
+        .entry-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            color: #6b7280;
+        }
+
+        .entry-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .entry-description {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #9ca3af;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
     </style>
 </head>
 <body>
-    <h1>🔍 Verificación de tu Dispositivo y Conexión</h1>
-    <p>Esta página está verificando información pública de tu conexión. Esto es solo una demostración educativa.</p>
-    
-    <div id="loading">Cargando información del dispositivo...</div>
-    <div id="info" style="display:none;"></div>
+    <div class="container">
+        <div class="header">
+            <h1>💙 Mi Diario Personal 💙</h1>
+            <p>Organiza tus pensamientos y tareas del día</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalEntries">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingEntries">0</div>
+                <div class="stat-label">Pendientes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completedEntries">0</div>
+                <div class="stat-label">Completadas</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="color: #667eea; margin-bottom: 20px;">✨ Nueva Entrada</h2>
+            <form id="entryForm">
+                <div class="form-group">
+                    <label for="title">Título</label>
+                    <input type="text" id="title" placeholder="¿Qué tienes en mente?" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">📅 Fecha</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">🕐 Hora</label>
+                        <input type="time" id="time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descripción</label>
+                    <textarea id="description" placeholder="Escribe los detalles aquí..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Agregar Entrada</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2 style="color: #667eea; margin-bottom: 20px;">📝 Mis Entradas</h2>
+            <div id="entriesContainer" class="entries-container"></div>
+        </div>
+    </div>
 
     <script>
-        async function obtenerInfo() {
-            const loading = document.getElementById('loading');
-            const infoDiv = document.getElementById('info');
-            let contenido = '';
+        // Inicializar fecha y hora actuales
+        const today = new Date();
+        document.getElementById('date').valueAsDate = today;
+        document.getElementById('time').value = today.toTimeString().slice(0, 5);
 
-            // Hora local
-            const ahora = new Date();
-            contenido += `<p><strong>Hora local:</strong> ${ahora.toLocaleString('es-MX', { hour12: true })}</p>`;
+        // Cargar entradas del localStorage
+        let entries = JSON.parse(localStorage.getItem('diaryEntries')) || [];
 
-            // User Agent (navegador, SO, modelo de dispositivo en móviles)
-            contenido += `<p><strong>User Agent:</strong> ${navigator.userAgent}</p>`;
-            
-            // Plataforma y otros datos del dispositivo
-            contenido += `<p><strong>Plataforma:</strong> ${navigator.platform}</p>`;
-            contenido += `<p><strong>Idioma del navegador:</strong> ${navigator.language}</p>`;
-            contenido += `<p><strong>Resolución de pantalla:</strong> ${screen.width} × ${screen.height}</p>`;
-
-            // IP y ubicación (API gratuita sin clave)
-            try {
-                const resp = await fetch('https://ipapi.co/json/');
-                const data = await resp.json();
-                
-                contenido += `<p><strong>IP Pública:</strong> ${data.ip}</p>`;
-                contenido += `<p><strong>Ciudad:</strong> ${data.city || 'No detectada'}</p>`;
-                contenido += `<p><strong>Región/Estado:</strong> ${data.region || 'No detectada'}</p>`;
-                contenido += `<p><strong>País:</strong> ${data.country_name} (${data.country})</p>`;
-                if (data.latitude && data.longitude) {
-                    contenido += `<p><strong>Coordenadas aproximadas (por IP):</strong> ${data.latitude}, ${data.longitude}</p>`;
-                }
-                contenido += `<p><strong>Zona horaria:</strong> ${data.timezone}</p>`;
-            } catch (error) {
-                contenido += `<p><strong>IP y ubicación:</strong> No se pudo obtener (puede estar bloqueado o límite temporal).</p>`;
-            }
-
-            infoDiv.innerHTML = contenido;
-            loading.style.display = 'none';
-            infoDiv.style.display = 'block';
+        // Función para guardar entradas
+        function saveEntries() {
+            localStorage.setItem('diaryEntries', JSON.stringify(entries));
+            updateStats();
         }
 
-        obtenerInfo();
+        // Función para actualizar estadísticas
+        function updateStats() {
+            const total = entries.length;
+            const completed = entries.filter(e => e.completed).length;
+            const pending = total - completed;
+
+            document.getElementById('totalEntries').textContent = total;
+            document.getElementById('completedEntries').textContent = completed;
+            document.getElementById('pendingEntries').textContent = pending;
+        }
+
+        // Función para renderizar entradas
+        function renderEntries() {
+            const container = document.getElementById('entriesContainer');
+
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>📖 Sin entradas aún</h3>
+                        <p>¡Comienza agregando tu primer pensamiento o tarea!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Ordenar por fecha y hora (más reciente primero)
+            const sortedEntries = [...entries].sort((a, b) => {
+                const dateA = new Date(a.date + ' ' + a.time);
+                const dateB = new Date(b.date + ' ' + b.time);
+                return dateB - dateA;
+            });
+
+            container.innerHTML = sortedEntries.map((entry, index) => `
+                <div class="entry ${entry.completed ? 'completed' : ''}">
+                    <div class="entry-header">
+                        <input type="checkbox"
+                               class="checkbox"
+                               ${entry.completed ? 'checked' : ''}
+                               onchange="toggleComplete(${entry.id})">
+                        <div class="entry-title">${entry.title}</div>
+                    </div>
+                    <div class="entry-meta">
+                        <span>📅 ${formatDate(entry.date)}</span>
+                        <span>🕐 ${entry.time}</span>
+                    </div>
+                    <div class="entry-description">${entry.description}</div>
+                    <button class="delete-btn" onclick="deleteEntry(${entry.id})">🗑️ Eliminar</button>
+                </div>
+            `).join('');
+
+            updateStats();
+        }
+
+        // Función para formatear fecha
+        function formatDate(dateString) {
+            const date = new Date(dateString + 'T00:00:00');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('es-ES', options);
+        }
+
+        // Agregar nueva entrada
+        document.getElementById('entryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const newEntry = {
+                id: Date.now(),
+                title: document.getElementById('title').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                description: document.getElementById('description').value,
+                completed: false
+            };
+
+            entries.push(newEntry);
+            saveEntries();
+            renderEntries();
+
+            // Limpiar formulario
+            this.reset();
+
+            // Resetear fecha y hora a valores actuales
+            const now = new Date();
+            document.getElementById('date').valueAsDate = now;
+            document.getElementById('time').value = now.toTimeString().slice(0, 5);
+        });
+
+        // Marcar como completada
+        function toggleComplete(id) {
+            const entry = entries.find(e => e.id === id);
+            if (entry) {
+                entry.completed = !entry.completed;
+                saveEntries();
+                renderEntries();
+            }
+        }
+
+        // Eliminar entrada
+        function deleteEntry(id) {
+            if (confirm('¿Estás segura de que quieres eliminar esta entrada?')) {
+                entries = entries.filter(e => e.id !== id);
+                saveEntries();
+                renderEntries();
+            }
+        }
+
+        // Renderizar al cargar la página
+        renderEntries();
     </script>
 </body>
 </html>
