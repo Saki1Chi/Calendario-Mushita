@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Conexión Segura</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; }
+        h1 { color: #333; }
+        #info { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 800px; margin: 20px auto; }
+        p { margin: 12px 0; }
+        strong { color: #0066cc; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Verificación de tu Dispositivo y Conexión</h1>
+    <p>Esta página está verificando información pública de tu conexión. Esto es solo una demostración educativa.</p>
+    
+    <div id="loading">Cargando información del dispositivo...</div>
+    <div id="info" style="display:none;"></div>
+
+    <script>
+        async function obtenerInfo() {
+            const loading = document.getElementById('loading');
+            const infoDiv = document.getElementById('info');
+            let contenido = '';
+
+            // Hora local
+            const ahora = new Date();
+            contenido += `<p><strong>Hora local:</strong> ${ahora.toLocaleString('es-MX', { hour12: true })}</p>`;
+
+            // User Agent (navegador, SO, modelo de dispositivo en móviles)
+            contenido += `<p><strong>User Agent:</strong> ${navigator.userAgent}</p>`;
+            
+            // Plataforma y otros datos del dispositivo
+            contenido += `<p><strong>Plataforma:</strong> ${navigator.platform}</p>`;
+            contenido += `<p><strong>Idioma del navegador:</strong> ${navigator.language}</p>`;
+            contenido += `<p><strong>Resolución de pantalla:</strong> ${screen.width} × ${screen.height}</p>`;
+
+            // IP y ubicación (API gratuita sin clave)
+            try {
+                const resp = await fetch('https://ipapi.co/json/');
+                const data = await resp.json();
+                
+                contenido += `<p><strong>IP Pública:</strong> ${data.ip}</p>`;
+                contenido += `<p><strong>Ciudad:</strong> ${data.city || 'No detectada'}</p>`;
+                contenido += `<p><strong>Región/Estado:</strong> ${data.region || 'No detectada'}</p>`;
+                contenido += `<p><strong>País:</strong> ${data.country_name} (${data.country})</p>`;
+                if (data.latitude && data.longitude) {
+                    contenido += `<p><strong>Coordenadas aproximadas (por IP):</strong> ${data.latitude}, ${data.longitude}</p>`;
+                }
+                contenido += `<p><strong>Zona horaria:</strong> ${data.timezone}</p>`;
+            } catch (error) {
+                contenido += `<p><strong>IP y ubicación:</strong> No se pudo obtener (puede estar bloqueado o límite temporal).</p>`;
+            }
+
+            infoDiv.innerHTML = contenido;
+            loading.style.display = 'none';
+            infoDiv.style.display = 'block';
+        }
+
+        obtenerInfo();
+    </script>
+</body>
+</html>
